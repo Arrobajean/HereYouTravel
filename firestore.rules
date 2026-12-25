@@ -3,11 +3,12 @@ rules_version = '2';
 // ============================================================================
 // Reglas de seguridad de Firestore — HereYouTravel
 //
-// Hoy NINGUN punto del cliente escribe en Firestore (src/lib/firebase.ts
-// inicializa Firestore pero no hay addDoc/setDoc en src). Por eso, por
-// defecto TODO denegado salvo admin (custom claim `admin: true`).
-// Si algun dia un formulario guarda leads, anadir aqui SOLO `create`
-// validado (ver modelo en easywood/firestore.rules) y NUNCA `if true`.
+//  - `contactos`: el formulario (src/lib/leads.ts) escribe
+//    {nombre, contacto, mensaje, creado}. Solo `create` validado; leer,
+//    actualizar y borrar, solo admin (custom claim `admin: true`).
+//  - Resto: denegado por defecto.
+//
+// La demo (IS_DEMO en src/lib/demo.ts) no escribe nada.
 //
 // Desplegar con: firebase deploy --only firestore:rules --project <id>
 // ============================================================================
@@ -19,7 +20,18 @@ service cloud.firestore {
     }
 
     match /contactos/{id} {
-      allow read, write: if isAdmin();
+      allow create: if request.resource.data.keys().hasOnly(['nombre', 'contacto', 'mensaje', 'creado'])
+                    && request.resource.data.nombre is string
+                    && request.resource.data.nombre.size() >= 1
+                    && request.resource.data.nombre.size() <= 120
+                    && request.resource.data.contacto is string
+                    && request.resource.data.contacto.size() >= 5
+                    && request.resource.data.contacto.size() <= 200
+                    && request.resource.data.mensaje is string
+                    && request.resource.data.mensaje.size() >= 10
+                    && request.resource.data.mensaje.size() <= 2000
+                    && request.resource.data.creado == request.time;
+      allow read, update, delete: if isAdmin();
     }
 
     match /contacto_envios/{id} {

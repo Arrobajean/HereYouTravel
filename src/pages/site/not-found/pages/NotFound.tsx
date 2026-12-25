@@ -1,9 +1,15 @@
-const NotFound = () => {
-  return (
-    <div className="min-h-screen pt-24 sm:pt-28 lg:pt-32 pb-16 sm:pb-20 lg:pb-24 flex items-center justify-center bg-gray-50">
-      <h1 className="text-4xl font-bold">404 - Página no encontrada</h1>
-    </div>
-  );
-};
+import { Link } from "react-router-dom";
+import PageTitle from "@/components/PageTitle";
+import Seo from "@/components/Seo";
 
-export default NotFound;
+export default function NotFound() {
+  return (
+    <>
+      <Seo title="Página no encontrada" description="Esta dirección no existe." />
+      <div className="wrap pb-24 pt-36 md:pb-32 md:pt-44">
+        <PageTitle title="Aquí no hay ningún viaje">La dirección no existe o ha cambiado. Desde el catálogo llegas a todos los destinos.</PageTitle>
+        <Link to="/destinos" className="btn btn-brand mt-9">Ver los viajes</Link>
+      </div>
+    </>
+  );
+}

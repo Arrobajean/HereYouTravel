@@ -1,55 +1,35 @@
-# HereYouTravel — Agencia de viajes
+# HereYouTravel
 
-Sitio corporativo de HereYouTravel (agencia de viajes, Miami) con catalogo de destinos, experiencias, paquetes y blog.
+Web de ejemplo de 404studios para agencias de viajes. Los viajes, los precios, las opiniones y los datos de contacto son de muestra.
 
-## Que demuestra
+**Demo:** https://here-you-travel.vercel.app · **Ficha:** https://www.404studios.es/casos-de-exito/here-you-travel
 
-- SPA con catalogo (destinos, experiencias, paquetes, detalle por slug) y blog.
-- Code splitting con `React.lazy` + `Suspense` y scroll suave con Lenis.
-- SEO por pagina (react-helmet-async, sitemap, robots, schema.org).
-- Persistencia preparada en Firestore (`src/lib/firebase.ts`).
+## Qué enseña
+
+- Catálogo de seis viajes que se filtra por destino, tipo, presupuesto y duración. Los filtros quedan en la dirección, así que se puede compartir la búsqueda.
+- Cotizador en la misma página: viaje, mes, viajeros y hotel cambian el precio al momento, y desde ahí se pide el itinerario con dos datos.
+- Página de cada viaje con el día a día, lo que incluye y su cotizador.
+- Cuatro formas de viajar (en grupo, de lujo, bodas y reunificación familiar), blog y contacto.
 
 ## Stack
 
-Vite, React 18, TypeScript, Tailwind CSS + Radix UI, react-router-dom, Framer Motion, GSAP, Lenis, Firebase (Firestore), Vercel.
+Vite, React 18, TypeScript estricto, Tailwind CSS y React Router. `src/lib/leads.ts` y `firestore.rules` guardan los contactos en Firestore; la demo no lo usa.
 
-## Demo
-
-https://hereyoutravel.com — sitio de produccion del mismo negocio (telefono y marca coinciden con este codigo); puede diferir de esta build del repo.
-
-## Como ejecutarlo
+## Cómo ejecutarlo
 
 ```bash
 npm install
-cp .env.example .env   # completar los valores reales (ver .env.example)
-npm run dev            # desarrollo local
-npm run build          # build de produccion en dist/
-npm run preview        # servir la build localmente
-npm run lint           # ESLint
+npm run dev      # desarrollo
+npm run build    # tipos + build en dist/
+npm test         # filtros, precio y validación
+npm run lint
 ```
 
-Despliegue en Vercel: Framework Preset Vite, Build Command `npm run build`, Output `dist`, con las variables de `.env.example` configuradas en el proyecto.
+## Adaptarla a un cliente
 
-## Tests
-
-Sin tests automatizados. Verificacion actual: `npm run build` y `npm run lint`.
-
-## Decisiones
-
-- SPA con react-router-dom y rewrites a `/index.html` en `vercel.json`.
-- Paginas con `React.lazy` para dividir el bundle por ruta.
-- Firebase via `import.meta.env.VITE_FIREBASE_*`, sin claves en el codigo.
-
-## Limitaciones honestas
-
-- Sin tests automatizados.
-- El formulario de contacto (`useContactForm`) es un stub solo-frontend: hace `console.log` con un `TODO` pendiente, no envia a ningun backend, no tiene honeypot y no usa EmailJS (la dependencia `emailjs-com` esta declarada pero sin cablear).
-- El script `build` es solo `vite build` (sin typecheck).
-
-## Como se construyo
-
-Con honestidad: el proyecto parte de la estructura de psicosagra y de una plantilla de arranque (starter Vite + React + shadcn/ui); el historial arranca con `Initial commit: HereYouTravel website`. Trabajo propio posterior: adaptacion completa a agencia de viajes (destinos, experiencias, paquetes, blog, lazy loading, sitemap/schema y optimizaciones movil).
-
-## Licencia
-
-MIT — ver `LICENSE`.
+1. `src/lib/demo.ts`: `IS_DEMO = false`. Desaparece el aviso, los enlaces de contacto funcionan y los formularios guardan en Firestore.
+2. `src/data/`: contacto, viajes, experiencias, opiniones y artículos. Las fotos van en `public/fotos/` y sus medidas en `src/data/photos.ts`.
+3. `src/lib/trips.ts`: recargos de temporada y de hotel del cotizador.
+4. `index.html`: quitar `noindex` y poner el dominio en `og:image`.
+5. `src/data/home.ts` y `src/pages/legal/Notice.tsx`: opiniones reales, y el aviso legal y la política de privacidad del cliente.
+6. Rellenar `.env` con los valores de `.env.example` y desplegar `firestore.rules`.

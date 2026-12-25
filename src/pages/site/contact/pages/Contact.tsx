@@ -1,168 +1,45 @@
-import { useState } from "react";
-import { ChevronDown } from "lucide-react";
+import { FaWhatsapp } from "react-icons/fa6";
 import { Link } from "react-router-dom";
+import LeadForm from "@/components/LeadForm";
+import PageTitle from "@/components/PageTitle";
+import Seo from "@/components/Seo";
+import { company } from "@/data/company";
 
-const Contact = () => {
-  const [formData, setFormData] = useState({
-    nombre: "",
-    telefono: "",
-    email: "",
-    mensaje: "",
-    privacidad: false,
-  });
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    // Aquí puedes agregar la lógica para enviar el formulario
-    console.log("Formulario enviado:", formData);
-  };
-
-  const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
-  ) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
-  };
-
-  const handleCheckboxChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setFormData((prev) => ({ ...prev, privacidad: e.target.checked }));
-  };
-
+export default function Contact() {
   return (
-    <div className="min-h-screen pt-24 sm:pt-28 lg:pt-32 pb-16 sm:pb-20 lg:pb-24 bg-gray-50">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl mx-auto">
-          {/* Formulario */}
-          <form
-            onSubmit={handleSubmit}
-            className="bg-white rounded-2xl p-6 sm:p-8 shadow-lg"
-          >
-            {/* Campo Nombre completo */}
-            <div className="mb-6">
-              <label
-                htmlFor="nombre"
-                className="block text-sm font-medium text-gray-900 mb-2"
-              >
-                Nombre completo *
-              </label>
-              <input
-                type="text"
-                id="nombre"
-                name="nombre"
-                value={formData.nombre}
-                onChange={handleChange}
-                placeholder="Escribe tu nombre y apellido"
-                required
-                className="w-full px-4 py-3 border-b-2 border-red-600 focus:outline-none focus:border-red-700 text-gray-900 placeholder-gray-400"
-              />
-            </div>
-
-            {/* Campo Teléfono */}
-            <div className="mb-6">
-              <label
-                htmlFor="telefono"
-                className="block text-sm font-medium text-gray-900 mb-2"
-              >
-                Teléfono *
-              </label>
-              <div className="relative">
-                <div className="absolute left-0 top-1/2 transform -translate-y-1/2 flex items-center gap-2 pl-4">
-                  <img
-                    src="https://flagcdn.com/w20/es.png"
-                    alt="España"
-                    className="w-5 h-4 rounded-sm"
-                  />
-                  <ChevronDown className="w-4 h-4 text-gray-400" />
-                </div>
-                <input
-                  type="tel"
-                  id="telefono"
-                  name="telefono"
-                  value={formData.telefono}
-                  onChange={handleChange}
-                  placeholder="786 280 5607"
-                  required
-                  className="w-full pl-20 pr-4 py-3 border-b-2 border-red-600 focus:outline-none focus:border-red-700 text-gray-900 placeholder-gray-400"
-                />
-              </div>
-            </div>
-
-            {/* Campo Correo electrónico */}
-            <div className="mb-6">
-              <label
-                htmlFor="email"
-                className="block text-sm font-medium text-gray-900 mb-2"
-              >
-                Correo electrónico *
-              </label>
-              <input
-                type="email"
-                id="email"
-                name="email"
-                value={formData.email}
-                onChange={handleChange}
-                placeholder="Ingresa tu correo electrónico"
-                required
-                className="w-full px-4 py-3 border-b-2 border-red-600 focus:outline-none focus:border-red-700 text-gray-900 placeholder-gray-400"
-              />
-            </div>
-
-            {/* Campo Mensaje */}
-            <div className="mb-6">
-              <label
-                htmlFor="mensaje"
-                className="block text-sm font-medium text-gray-900 mb-2"
-              >
-                Mensaje *
-              </label>
-              <textarea
-                id="mensaje"
-                name="mensaje"
-                value={formData.mensaje}
-                onChange={handleChange}
-                placeholder="Déjanos los detalles de tu mensaje"
-                required
-                rows={5}
-                className="w-full px-4 py-3 border-b-2 border-red-600 focus:outline-none focus:border-red-700 text-gray-900 placeholder-gray-400 resize-none"
-              />
-            </div>
-
-            {/* Checkbox Política de Privacidad */}
-            <div className="mb-8">
-              <label className="flex items-start gap-3 cursor-pointer">
-                <input
-                  type="checkbox"
-                  name="privacidad"
-                  checked={formData.privacidad}
-                  onChange={handleCheckboxChange}
-                  required
-                  className="mt-1 w-4 h-4 text-red-600 border-gray-300 rounded focus:ring-red-500"
-                />
-                <span className="text-sm text-gray-700">
-                  He leído y acepto la{" "}
-                  <Link
-                    to="/politica-privacidad"
-                    className="text-red-600 hover:text-red-700 underline"
-                  >
-                    Política de Privacidad
-                  </Link>
-                  .
-                </span>
-              </label>
-            </div>
-
-            {/* Botón Submit */}
-            <button
-              type="submit"
-              className="w-full bg-red-600 hover:bg-red-700 text-white font-semibold py-4 px-8 rounded-lg transition-colors duration-200 text-lg uppercase"
-            >
-              SUBMIT
-            </button>
-          </form>
+    <>
+      <Seo title="Contacto" description="Cuéntanos a dónde quieres ir y te preparamos el itinerario. Agencia de viajes en Coral Gables, Miami." />
+      <div className="wrap pb-20 pt-32 md:pb-32 md:pt-40">
+        <PageTitle title="Cuéntanos tu viaje">
+          Con el destino, el mes y cuántos sois nos basta para empezar. Te contestamos en un día laborable.
+        </PageTitle>
+        <div className="mt-12 grid gap-14 lg:grid-cols-[1.4fr_1fr] lg:gap-20">
+          <div>
+            <div className="panel"><LeadForm submitLabel="Enviar consulta" /></div>
+            <p className="mt-5 text-ink-soft">
+              ¿Ya sabes el destino? <Link to="/destinos#cotizador" className="link">Calcula el precio en un momento</Link>
+            </p>
+          </div>
+          <address className="not-italic">
+            <a href={company.whatsappHref} className="btn btn-line w-full sm:w-auto"><FaWhatsapp aria-hidden className="size-5" /> Escribir por WhatsApp</a>
+            <dl className="mt-8 border-t border-line">
+              <Row label="Teléfono"><a href={company.phoneHref} className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">{company.phone}</a></Row>
+              <Row label="Correo"><a href={company.emailHref} className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">{company.email}</a></Row>
+              <Row label="Dirección">{company.address}</Row>
+              <Row label="Horario">{company.hours.map((line) => <span key={line} className="block">{line}</span>)}</Row>
+            </dl>
+          </address>
         </div>
       </div>
+    </>
+  );
+}
+
+function Row({ label, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <div className="border-b border-line py-4">
+      <dt className="text-ink-soft">{label}</dt>
+      <dd className="text-lg font-semibold">{children}</dd>
     </div>
   );
-};
-
-export default Contact;
+}
