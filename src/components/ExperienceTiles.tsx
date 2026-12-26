@@ -1,27 +1,28 @@
+import type { CSSProperties } from "react";
 import { Link } from "react-router-dom";
-import Photo from "@/components/Photo";
+import PlaneWindow from "@/components/PlaneWindow";
 import type { Experience } from "@/data/experiences";
 
-/** Fotos grandes en dos filas alternas (ancha y estrecha). */
+/** Altura de cada persiana, para que no parezcan cuatro fotos en fila. */
+const SHADES = [0.86, 0.62, 0.95, 0.74];
+
+/** Una fila de asientos: cuatro ventanillas, cada una con la persiana a su altura hasta que te acercas. */
 export default function ExperienceTiles({ experiences }: { experiences: Experience[] }) {
   return (
-    <ul className="grid gap-4 md:grid-cols-12 md:gap-6">
+    <ul className="grid gap-9 md:grid-cols-4 md:gap-[3vw]">
       {experiences.map(({ slug, title, tagline, photo }, index) => (
         <li
           key={slug}
-          className={`group relative flex min-h-64 items-end overflow-hidden rounded-2xl md:min-h-[26rem] ${index % 4 === 0 || index % 4 === 3 ? "md:col-span-7" : "md:col-span-5"}`}
+          data-in=""
+          style={{ "--wait": `${index * 90}ms` } as CSSProperties}
+          className="seat group relative grid grid-cols-[clamp(104px,33vw,150px)_1fr] items-center gap-x-5 md:block"
         >
-          <Photo
-            name={photo}
-            alt=""
-            sizes="(min-width: 768px) 60vw, 100vw"
-            className="absolute inset-0 size-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-          />
-          <div className="relative w-full bg-gradient-to-t from-black/85 via-black/65 to-transparent p-6 pt-20 text-white sm:p-8 sm:pt-24">
-            <h3 className="text-2xl font-bold md:text-3xl">
-              <Link to={`/experiencias/${slug}`} className="after:absolute after:inset-0">{title}</Link>
+          <PlaneWindow photo={photo} alt="" width="150px" wide="21vw" open={SHADES[index % SHADES.length]} />
+          <div className="md:mt-7">
+            <h3 className="text-2xl font-bold leading-[1.08] tracking-[-0.03em]">
+              <Link to={`/experiencias/${slug}`} className="decoration-2 underline-offset-[6px] after:absolute after:inset-0 group-hover:underline">{title}</Link>
             </h3>
-            <p className="mt-1.5 max-w-[42ch] text-lg leading-snug">{tagline}</p>
+            <p className="mt-2 leading-snug text-ink-soft lg:text-lg lg:leading-snug">{tagline}</p>
           </div>
         </li>
       ))}

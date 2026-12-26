@@ -1,18 +1,10 @@
 import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 
-/** Estado de la cabecera: si se ha bajado la página y si el menú móvil está abierto. */
+/** Menú a pantalla completa del móvil: se cierra al cambiar de página y con Escape. */
 export function useMenu() {
   const { pathname } = useLocation();
-  const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   useEffect(() => setOpen(false), [pathname]);
 
@@ -27,5 +19,5 @@ export function useMenu() {
     };
   }, [open]);
 
-  return { open, setOpen, solid: scrolled || open || pathname !== "/" };
+  return { open, setOpen };
 }

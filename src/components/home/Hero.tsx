@@ -1,55 +1,62 @@
-import { Search } from "lucide-react";
 import { Link } from "react-router-dom";
-import Photo from "@/components/Photo";
-import SelectField from "@/components/SelectField";
-import { daysOptions, destinationOptions, priceOptions } from "@/components/trips/filterOptions";
-import { findTrip } from "@/data/trips";
+import Button from "@/components/Button";
+import Flaps from "@/components/Flaps";
+import Icon from "@/components/Icon";
+import PlaneWindow from "@/components/PlaneWindow";
+import { trips } from "@/data/trips";
+import { useAisle } from "@/hooks/useAisle";
 import { useTripFilters } from "@/hooks/useTripFilters";
+import { money } from "@/lib/trips";
 
-/** Portada con buscador: la foto es la del destino elegido y el botón dice cuántos viajes quedan. */
+/** Portada: el pasillo del avión. Cada ventanilla es un destino y el panel dice cuál tienes delante. */
 export default function Hero() {
-  const { filters, results, search, setFilter } = useTripFilters();
-  const trip = findTrip(filters.destino);
+  const { aisle, active, boarded, goTo } = useAisle();
+  const { quoteSearch } = useTripFilters();
+  const trip = trips[active];
 
   return (
-    <div className="relative flex min-h-[min(100svh,56rem)] items-end overflow-hidden bg-ink">
-      <Photo
-        name={trip?.slug ?? "estambul"}
-        sizes="100vw"
-        loading="eager"
-        fetchPriority="high"
-        className="absolute inset-0 size-full object-cover"
-      />
-      {/* Velos para que el texto se lea sobre cualquiera de las siete fotos. */}
-      <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/65 to-black/10 lg:bg-gradient-to-r lg:from-black/80 lg:via-black/50 lg:to-black/10" />
-      <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-black/75 to-transparent" />
-      <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-black/70 to-transparent" />
-      <div className="wrap relative grid gap-9 pb-24 pt-28 text-white lg:grid-cols-[1.35fr_1fr] lg:items-end lg:gap-16 lg:pb-28">
-        <div>
-          <h1 className="text-balance text-4xl font-extrabold leading-[1.02] tracking-[-0.03em] sm:text-5xl lg:text-7xl">
-            Elige viaje y mira el precio al momento
-          </h1>
-          <p className="mt-5 max-w-[46ch] text-lg leading-relaxed lg:text-xl">
-            Somos una agencia de Miami con seis viajes preparados, con vuelos, hotel y seguro. Pide tu itinerario sin salir de la página.
-          </p>
-        </div>
-        <div className="rounded-2xl bg-white p-5 text-ink sm:p-6">
-          <div className="grid grid-cols-2 gap-4">
-            <div className="col-span-2">
-              <SelectField id="buscar-destino" label="¿A dónde?" value={filters.destino} options={destinationOptions} onChange={(value) => setFilter("destino", value)} />
-            </div>
-            <SelectField id="buscar-precio" label="Presupuesto" value={`${filters.precio || ""}`} options={priceOptions} onChange={(value) => setFilter("precio", value)} />
-            <SelectField id="buscar-dias" label="Duración" value={`${filters.dias || ""}`} options={daysOptions} onChange={(value) => setFilter("dias", value)} />
-          </div>
-          <Link to={{ search, hash: "#viajes" }} className="btn btn-brand mt-5 w-full">
-            <Search aria-hidden className="size-5" />
-            <span aria-live="polite">
-              {results.length === 0 ? "Ningún viaje encaja" : results.length === 1 ? "Ver el viaje" : `Ver ${results.length} viajes`}
-            </span>
-          </Link>
+    <section className="hero" aria-labelledby="portada">
+      <div className="px-[var(--m)] lg:pr-0">
+        <h1 id="portada" className="hero-word font-bold leading-none tracking-[-0.045em]">
+          ¿Y si te vas a<span className="sr-only"> {trip.country}?</span>
+        </h1>
+        <div className="board mt-3 !rounded-2xl lg:mt-5 lg:!rounded-3xl">
+          <Flaps text={`${trip.board}?`} length={11} intro />
         </div>
       </div>
-      <p className="absolute bottom-6 right-5 text-sm font-medium text-white sm:right-8">{trip?.country ?? "Estambul, Turquía"}</p>
-    </div>
+
+      <ul ref={aisle} className="aisle" aria-label="Destinos">
+        {trips.map(({ slug, country }, index) => (
+          <li key={slug}>
+            <button type="button" aria-pressed={index === active} aria-label={country} onClick={() => goTo(index)}>
+              <PlaneWindow
+                photo={slug}
+                alt=""
+                width="max(127px, 72svh - 328px)"
+                wide="max(238px, 72svh - 170px)"
+                eager={index === 0}
+                open={!boarded ? 0 : index === active ? 1 : 0.42}
+              />
+            </button>
+          </li>
+        ))}
+      </ul>
+
+      <div className="px-[var(--m)] lg:pr-0">
+        <p className="hidden min-h-[2lh] max-w-[34ch] text-xl leading-snug text-ink-soft lg:block">{trip.route}.</p>
+        <p className="flex items-baseline justify-between gap-4 lg:mt-5 lg:justify-start lg:gap-7">
+          <span className="whitespace-nowrap text-2xl font-bold tracking-[-0.03em] max-[359px]:text-xl lg:text-4xl">Desde {money(trip.price)}</span>
+          <span className="whitespace-nowrap text-ink-soft max-[359px]:text-sm lg:text-xl">{trip.days} días con vuelos</span>
+        </p>
+        <div className="mt-3 flex items-center gap-2.5 lg:mt-8 lg:flex-wrap">
+          <Button to={{ search: quoteSearch(trip.slug), hash: "#cotizador" }} icon="down" className="grow whitespace-nowrap lg:grow-0">Calcular mi precio</Button>
+          <Link to={`/destinos/${trip.slug}`} className="link hidden px-4 lg:inline-flex">Ver el viaje</Link>
+          <div className="hidden gap-2 lg:flex">
+            <button type="button" aria-label="Destino anterior" disabled={active === 0} onClick={() => goTo(active - 1)} className="round"><Icon name="back" /></button>
+            <button type="button" aria-label="Destino siguiente" disabled={active === trips.length - 1} onClick={() => goTo(active + 1)} className="round"><Icon name="arrow" /></button>
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }

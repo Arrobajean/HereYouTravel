@@ -1,4 +1,3 @@
-import { Menu, Phone, X } from "lucide-react";
 import { Link, NavLink } from "react-router-dom";
 import { company } from "@/data/company";
 import { useMenu } from "@/hooks/useMenu";
@@ -12,36 +11,35 @@ const links = [
 ];
 
 export default function Navigation() {
-  const { open, setOpen, solid } = useMenu();
+  const { open, setOpen } = useMenu();
 
   return (
-    <header className={`fixed inset-x-0 top-0 z-50 text-white transition-colors duration-300 ${solid ? "bg-brand" : ""}`}>
+    <header>
       <a
         href="#contenido"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-10 focus:rounded-md focus:bg-white focus:px-4 focus:py-2 focus:text-ink"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-white focus:px-5 focus:py-3 focus:font-bold focus:text-ink"
       >
         Saltar al contenido
       </a>
-      <div className="wrap flex h-20 items-center justify-between">
-        <Link to="/" aria-label="HereYouTravel, inicio">
-          <img src="/logo/hereyoutravel.webp" alt="" width={600} height={302} className="h-12 w-auto" />
+
+      <div className="bar">
+        <Link to="/" aria-label="HereYouTravel, inicio" onClick={() => setOpen(false)} className="grid min-h-11 place-items-center">
+          <img src="/logo/hereyoutravel.webp" alt="" width={600} height={302} className="h-9 w-auto lg:h-10" />
         </Link>
 
-        <nav aria-label="Principal" className="hidden items-center gap-8 lg:flex">
+        <nav aria-label="Principal" className="hidden items-center gap-7 lg:flex">
           {links.map(({ label, to }) => (
             <NavLink
               key={to}
               to={to}
               className={({ isActive }) =>
-                `inline-flex min-h-11 items-center font-heading font-semibold decoration-2 underline-offset-8 hover:underline ${isActive ? "underline" : ""}`
+                `inline-flex min-h-11 items-center font-bold decoration-2 underline-offset-[7px] hover:underline ${isActive ? "underline" : ""}`
               }
             >
               {label}
             </NavLink>
           ))}
-          <a href={company.phoneHref} className="btn btn-white">
-            <Phone aria-hidden className="size-4" /> {company.phone}
-          </a>
+          <a href={company.phoneHref} className="inline-flex min-h-11 items-center rounded-full bg-white px-5 font-bold text-ink">{company.phone}</a>
         </nav>
 
         <button
@@ -50,30 +48,22 @@ export default function Navigation() {
           aria-expanded={open}
           aria-controls="menu-movil"
           aria-label={open ? "Cerrar menú" : "Abrir menú"}
-          className="-mr-3 grid size-12 place-items-center lg:hidden"
+          className="burger lg:hidden"
         >
-          {open ? <X aria-hidden /> : <Menu aria-hidden />}
+          <span />
+          <span />
         </button>
       </div>
 
-      <nav
-        id="menu-movil"
-        aria-label="Principal"
-        hidden={!open}
-        className="h-[calc(100dvh-5rem)] overflow-y-auto bg-brand lg:hidden"
-      >
-        <ul className="wrap pt-4">
-          {links.map(({ label, to }) => (
-            <li key={to} className="border-b border-white/30">
-              <Link to={to} className="block py-5 font-heading text-2xl font-bold">{label}</Link>
+      <nav id="menu-movil" aria-label="Menú" data-open={open} className="menu lg:hidden">
+        <ul>
+          {links.map(({ label, to }, index) => (
+            <li key={to} style={{ transitionDelay: open ? `${120 + index * 55}ms` : "0ms" }}>
+              <Link to={to} onClick={() => setOpen(false)}>{label}</Link>
             </li>
           ))}
         </ul>
-        <div className="wrap pb-24 pt-8">
-          <a href={company.phoneHref} className="btn btn-white w-full">
-            <Phone aria-hidden className="size-4" /> {company.phone}
-          </a>
-        </div>
+        <a href={company.phoneHref} className="inline-flex min-h-12 items-center text-lg font-bold underline underline-offset-[6px]">{company.phone}</a>
       </nav>
     </header>
   );

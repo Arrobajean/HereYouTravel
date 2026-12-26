@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import Button from "@/components/Button";
 import { useLeadForm } from "@/hooks/useLeadForm";
 import type { Lead } from "@/lib/leads";
 
@@ -23,18 +24,18 @@ export default function LeadForm({ submitLabel, message }: LeadFormProps) {
   return (
     <form onSubmit={submit} noValidate className="grid gap-5 sm:grid-cols-2">
       <div>
-        <label htmlFor="nombre" className="font-semibold">Nombre</label>
+        <label htmlFor="nombre" className="font-bold">Nombre</label>
         <input {...fieldProps("nombre")} maxLength={120} autoComplete="name" onChange={(event) => setField("nombre", event.target.value)} />
         <FieldError name="nombre" message={errors.nombre} />
       </div>
       <div>
-        <label htmlFor="contacto" className="font-semibold">Teléfono o correo</label>
+        <label htmlFor="contacto" className="font-bold">Teléfono o correo</label>
         <input {...fieldProps("contacto")} maxLength={200} onChange={(event) => setField("contacto", event.target.value)} />
         <FieldError name="contacto" message={errors.contacto} />
       </div>
       {!message && (
         <div className="sm:col-span-2">
-          <label htmlFor="mensaje" className="font-semibold">Tu viaje</label>
+          <label htmlFor="mensaje" className="font-bold">Tu viaje</label>
           <textarea
             {...fieldProps("mensaje")}
             rows={5}
@@ -46,15 +47,13 @@ export default function LeadForm({ submitLabel, message }: LeadFormProps) {
         </div>
       )}
       <div className="flex flex-col gap-4 sm:col-span-2 sm:flex-row sm:items-center">
-        <button type="submit" disabled={status === "sending"} className="btn btn-brand shrink-0">
-          {status === "sending" ? "Enviando…" : submitLabel}
-        </button>
+        <Button disabled={status === "sending"} className="shrink-0">{status === "sending" ? "Enviando…" : submitLabel}</Button>
         <p className="text-sm text-ink-soft">
           Usamos tus datos solo para contestarte.{" "}
           <Link to="/aviso" className="inline-flex min-h-11 items-center underline underline-offset-4">Más información</Link>
         </p>
       </div>
-      <p role="status" className="font-semibold empty:hidden sm:col-span-2">
+      <p role="status" className="font-bold empty:hidden sm:col-span-2">
         {status === "sent" && "Recibido. Te contestamos en un día laborable."}
         {status === "failed" && "No hemos podido enviarlo. Prueba otra vez o llámanos."}
       </p>

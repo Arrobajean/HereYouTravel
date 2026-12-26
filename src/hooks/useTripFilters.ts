@@ -2,7 +2,7 @@ import { useSearchParams } from "react-router-dom";
 import { trips } from "@/data/trips";
 import { filterTrips, readFilters, type TripFilters } from "@/lib/trips";
 
-/** Los filtros viven en la dirección: la portada y el catálogo los comparten y se pueden enlazar. */
+/** Los filtros viven en la dirección, así que una búsqueda se puede enlazar. */
 export function useTripFilters() {
   const [params, setParams] = useSearchParams();
   const filters = readFilters(params);
@@ -23,7 +23,12 @@ export function useTripFilters() {
   return {
     filters,
     results: filterTrips(trips, filters),
-    search: params.toString(),
+    /** Los filtros de ahora con ese viaje elegido, para que el panel no cambie al cotizar. */
+    quoteSearch: (slug: string) => {
+      const next = new URLSearchParams(params);
+      next.set("viaje", slug);
+      return next.toString();
+    },
     setFilter: (name: keyof TripFilters, value: string) => update({ [name]: value }),
     clearFilters: () => update({ destino: "", tipo: "", precio: "", dias: "" }),
   };

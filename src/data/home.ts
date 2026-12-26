@@ -7,24 +7,6 @@ export const included = [
   ["Seguro de viaje", "Desde que sales hasta que vuelves."],
 ];
 
-export const reviews = [
-  {
-    text: "Fui sola a Japón y el segundo día ya cenaba con medio grupo. Que el guía hable español se agradece mucho.",
-    name: "Lucía M.",
-    trip: "Japón, en grupo",
-  },
-  {
-    text: "Miré el precio un domingo por la noche desde el móvil. El lunes me llamaron con los vuelos buscados.",
-    name: "Andrés P.",
-    trip: "Egipto, en pareja",
-  },
-  {
-    text: "Mi madre voló con una escala y era su primera vez. Le cambiaron la puerta de embarque y nos avisaron ellos.",
-    name: "Carla V.",
-    trip: "Reunificación familiar",
-  },
-];
-
 export const faqs = [
   {
     question: "¿El precio que sale en la web es el definitivo?",

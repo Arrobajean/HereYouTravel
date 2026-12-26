@@ -2,6 +2,11 @@ export interface Trip {
   /** También es el nombre de su foto en `data/photos.ts`. */
   slug: "japon" | "peru" | "tailandia" | "republica-dominicana" | "turquia" | "egipto";
   country: string;
+  /** Cómo sale en el panel: diez láminas como mucho. */
+  board: string;
+  /** Ciudad de llegada y su código de aeropuerto, para la tarjeta de embarque. */
+  city: string;
+  code: string;
   route: string;
   days: number;
   /** Dólares por persona. */
@@ -20,6 +25,9 @@ export const trips: Trip[] = [
   {
     slug: "japon",
     country: "Japón",
+    board: "Japón",
+    city: "Tokio",
+    code: "TYO",
     route: "Tokio, Kioto, Osaka e Hiroshima en tren bala",
     days: 10,
     price: 4899,
@@ -54,6 +62,9 @@ export const trips: Trip[] = [
   {
     slug: "peru",
     country: "Perú",
+    board: "Perú",
+    city: "Lima",
+    code: "LIM",
     route: "Lima, Machu Picchu, Titicaca y Arequipa",
     days: 15,
     price: 2799,
@@ -93,6 +104,9 @@ export const trips: Trip[] = [
   {
     slug: "tailandia",
     country: "Tailandia",
+    board: "Tailandia",
+    city: "Bangkok",
+    code: "BKK",
     route: "Bangkok, los templos del norte y las playas de Phuket",
     days: 15,
     price: 2899,
@@ -132,6 +146,9 @@ export const trips: Trip[] = [
   {
     slug: "republica-dominicana",
     country: "República Dominicana",
+    board: "Punta Cana",
+    city: "Punta Cana",
+    code: "PUJ",
     route: "Una semana de playa en Punta Cana, con todo incluido",
     days: 7,
     price: 2125,
@@ -162,6 +179,9 @@ export const trips: Trip[] = [
   {
     slug: "turquia",
     country: "Turquía",
+    board: "Turquía",
+    city: "Estambul",
+    code: "IST",
     route: "Estambul, Capadocia, Pamukkale y la costa",
     days: 12,
     price: 3570,
@@ -198,6 +218,9 @@ export const trips: Trip[] = [
   {
     slug: "egipto",
     country: "Egipto",
+    board: "Egipto",
+    city: "El Cairo",
+    code: "CAI",
     route: "El Cairo y cuatro noches de barco por el Nilo",
     days: 10,
     price: 3230,

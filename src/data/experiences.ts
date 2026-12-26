@@ -3,7 +3,7 @@ import type { PhotoName } from "./photos";
 export interface Experience {
   slug: string;
   title: string;
-  /** Nombre corto para el filtro del catálogo. */
+  /** Cómo sigue la frase del filtro: «Quiero ir a Japón, en grupo…». */
   label: string;
   tagline: string;
   description: string;
@@ -17,7 +17,7 @@ export const experiences: Experience[] = [
   {
     slug: "viajes-en-grupo",
     title: "Viajes en grupo",
-    label: "En grupo",
+    label: "en grupo",
     tagline: "Con guía, fechas cerradas y gente con las mismas ganas.",
     description:
       "Salidas a Japón, Perú, Tailandia, Turquía y Egipto con un guía que habla español. Los grupos son de 10 a 20 personas, el itinerario está cerrado y cada día queda un rato libre para ir a tu aire. Mucha gente viene sola.",
@@ -55,7 +55,7 @@ export const experiences: Experience[] = [
   {
     slug: "viajes-de-lujo",
     title: "Viajes de lujo",
-    label: "De lujo",
+    label: "de lujo",
     tagline: "Un itinerario solo para vosotros, al ritmo que queráis.",
     description:
       "Partimos de uno de nuestros viajes y lo cambiamos entero: hoteles de cinco estrellas, traslados privados, guía para vosotros solos y las paradas que os apetezcan. También preparamos destinos que no están en el catálogo, como Dubái.",
@@ -88,7 +88,7 @@ export const experiences: Experience[] = [
   {
     slug: "bodas-punta-cana",
     title: "Bodas en Punta Cana",
-    label: "Bodas",
+    label: "a casarme",
     tagline: "Vosotros os casáis. De los vuelos de los invitados nos ocupamos nosotros.",
     description:
       "Os ayudamos a elegir hotel, reservamos las habitaciones de los invitados a precio de grupo y coordinamos los vuelos para que lleguen el mismo día. El equipo de bodas del hotel monta la ceremonia y nosotros hablamos con ellos por vosotros.",
@@ -124,7 +124,7 @@ export const experiences: Experience[] = [
   {
     slug: "reunificacion-familiar",
     title: "Reunificación familiar",
-    label: "Familia",
+    label: "a ver a los míos",
     tagline: "Traemos a los tuyos, vengan de donde vengan.",
     description:
       "Buscamos los vuelos de tus padres, tus hijos o tus hermanos, cuadramos las escalas y te explicamos qué documentos pide cada aerolínea. El día del viaje seguimos el vuelo y te avisamos si cambia algo.",

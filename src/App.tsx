@@ -14,18 +14,22 @@ import ExperienceDetail from "@/pages/site/experiences/pages/ExperienceDetail";
 import Experiences from "@/pages/site/experiences/pages/Experiences";
 import Home from "@/pages/site/home/pages/Home";
 import NotFound from "@/pages/site/not-found/pages/NotFound";
+import { useArrivals } from "@/hooks/useArrivals";
 
-const Layout = () => (
-  <>
-    <Navigation />
-    <main id="contenido">
-      <Outlet />
-    </main>
-    <Footer />
-    <DemoNotice />
-    <ScrollRestoration />
-  </>
-);
+const Layout = () => {
+  useArrivals();
+  return (
+    <>
+      <Navigation />
+      <main id="contenido">
+        <Outlet />
+      </main>
+      <Footer />
+      <DemoNotice />
+      <ScrollRestoration />
+    </>
+  );
+};
 
 /** Direcciones antiguas que siguen enlazadas fuera. */
 const redirects = [

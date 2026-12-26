@@ -1,8 +1,10 @@
-import { Link } from "react-router-dom";
+import type { CSSProperties } from "react";
+import Button from "@/components/Button";
 import PageTitle from "@/components/PageTitle";
-import Photo from "@/components/Photo";
+import PlaneWindow from "@/components/PlaneWindow";
 import Seo from "@/components/Seo";
 import { company } from "@/data/company";
+import type { PhotoName } from "@/data/photos";
 
 const ways = [
   ["Una persona por viaje", "Quien te prepara el itinerario es quien te contesta al teléfono cuando estás fuera."],
@@ -10,37 +12,39 @@ const ways = [
   ["Todo en español", "En la oficina, por teléfono y con los guías en el destino."],
 ];
 
+/** Tres asientos seguidos: dos vistas de Miami y la primera ruta de la agencia, con la persiana a medias. */
+const seats: [PhotoName, number][] = [["miami-playa", 1], ["miami", 1], ["republica-dominicana", 0.6]];
+
 export default function AboutUs() {
   return (
     <>
       <Seo title="Nosotros" description="Agencia de viajes en Coral Gables, Miami. Viajes en grupo y a medida, bodas en Punta Cana y reunificación familiar." />
-      <div className="wrap pb-20 pt-32 md:pb-32 md:pt-40">
+      <div className="wrap pt-28 md:pt-40">
         <PageTitle title="Una agencia de barrio con vuelos a medio mundo">
           Estamos en Coral Gables. Empezamos buscando vuelos para familias que querían volver a verse, y de ahí salieron los viajes en grupo, las bodas y los itinerarios a medida.
         </PageTitle>
-        <Photo name="miami-playa" sizes="(min-width: 1320px) 1260px, 100vw" loading="eager" className="mt-12 aspect-[4/3] w-full rounded-2xl object-cover md:aspect-[21/9]" />
+        <div className="mt-12 grid grid-cols-3 gap-[4vw] md:mt-20 md:max-w-[1000px]">
+          {seats.map(([photo, open]) => <PlaneWindow key={photo} photo={photo} open={open} opening eager width="30vw" wide="306px" />)}
+        </div>
 
-        <section className="mt-20 grid gap-9 md:mt-28 lg:grid-cols-[1fr_1.6fr] lg:gap-20">
+        <section className="air grid gap-9 lg:grid-cols-[1fr_1.6fr] lg:gap-[6vw]">
           <h2 className="title">Cómo trabajamos</h2>
-          <dl className="border-t border-line">
-            {ways.map(([title, text]) => (
-              <div key={title} className="border-b border-line py-6">
-                <dt className="font-heading text-xl font-bold">{title}</dt>
-                <dd className="mt-2 max-w-[60ch] text-lg leading-relaxed text-ink-soft">{text}</dd>
+          <dl className="space-y-10 md:space-y-14">
+            {ways.map(([title, text], index) => (
+              <div key={title} data-in="" style={{ "--wait": `${index * 80}ms` } as CSSProperties}>
+                <dt className="text-3xl font-bold leading-[1.08] tracking-[-0.035em] md:text-5xl">{title}</dt>
+                <dd className="mt-3 max-w-[46ch] text-lg leading-snug text-ink-soft md:text-xl md:leading-snug">{text}</dd>
               </div>
             ))}
           </dl>
         </section>
 
-        <section className="mt-20 grid gap-9 md:mt-28 lg:grid-cols-[1fr_1.6fr] lg:gap-20">
+        <section className="air grid gap-7 lg:grid-cols-[1fr_1.6fr] lg:gap-[6vw]">
           <h2 className="title">Ven a vernos</h2>
-          <div className="text-lg leading-relaxed">
-            <address className="not-italic">{company.address}</address>
+          <div className="text-xl leading-relaxed">
+            <address className="font-bold not-italic">{company.address}</address>
             {company.hours.map((line) => <p key={line}>{line}</p>)}
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Link to="/contacto" className="btn btn-brand">Cuéntanos tu viaje</Link>
-              <Link to="/destinos" className="btn btn-line">Ver los viajes</Link>
-            </div>
+            <Button to="/destinos" className="mt-8 text-base">Ver los viajes</Button>
           </div>
         </section>
       </div>
